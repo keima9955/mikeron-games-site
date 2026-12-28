@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>詰めトリテ | ミケロンゲームズ</title>
+  <meta name="description" content="4人の手札がすべて見えるトリックテイキングの詰め問題。2人分の札を動かして、なるべく多くのトリックを取ろう。全30問、ブラウザで無料で遊べます。">
+  <meta property="og:title" content="詰めトリテ | ミケロンゲームズ">
+  <meta property="og:description" content="4人の手札がすべて見えるトリックテイキングの詰め問題。全30問、ブラウザで無料で遊べます。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mikeron-games.com/games/trick-taking-puzzle/">
+  <meta property="og:image" content="https://mikeron-games.com/games/trick-taking-puzzle/img/thumb.png">
+  <link rel="canonical" href="https://mikeron-games.com/games/trick-taking-puzzle/">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">ミケロンゲームズ <small>MIKERON GAMES</small></a>
+    <nav class="nav">
+      <a href="/games/">作品</a>
+      <a href="/#news">お知らせ</a>
+      <a href="/#about">サークル</a>
+      <a class="lang" href="/en/games/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ttp">
+
+<div id="page-home" hidden>
+  <p class="crumb"><a href="/">ホーム</a> › <a href="/games/">作品</a> › 詰めトリテ</p>
+  <div class="band">
+    <div class="top">
+      <div>
+        <h1>詰めトリテ</h1>
+        <p>4人の手札が全部見えている。<br>①と③を動かして、なるべく多く取れ！</p>
+        <div class="row"><a class="tbtn main" id="go" href="#1"></a><a class="tbtn" href="#rules">遊び方</a></div>
+      </div>
+      <div class="demo" id="demo" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="head"><h2>問題</h2><span id="count" class="dim"></span></div>
+    <div id="grid"></div>
+    <p class="links"><a href="#about">参考文献</a></p>
+  </div>
+</div>
+
+<div id="page-play" hidden>
+  <nav class="wrap bar"><span class="pn"><a class="tbtn" href="#">問題一覧</a><a class="tbtn" id="prev" aria-label="前の問題">←</a><a class="tbtn" id="next" aria-label="次の問題">→</a></span><h1 id="no"></h1></nav>
+  <div>
+    <div id="table" class="band">
+      <div id="felt">
+        <div class="hand" id="h2"></div>
+        <div class="hand" id="h1"></div>
+        <div id="mid"><div id="trick"></div><span class="no" id="n0">1</span><span class="no b" id="n1">2</span><span class="no" id="n2">3</span><span class="no b" id="n3">4</span></div>
+        <div class="hand" id="h3"></div>
+        <div class="hand" id="h0"></div>
+      </div>
+      <div id="info"><b id="trump"></b><span id="w0"></span><span id="w1"></span></div>
+    </div>
+    <div class="wrap">
+      <p id="msg" aria-live="polite"></p>
+      <div class="row"><a class="tbtn main" id="after">次の問題</a><button class="tbtn" id="again">リセット</button><button class="tbtn" id="undo">1手戻す</button><button class="tbtn" id="show" aria-expanded="false" aria-controls="ans"></button><label class="tbtn check" id="otherbox" hidden><input type="checkbox" id="other">相手の別の手</label></div>
+      <div id="ans" hidden><h2 id="name"></h2><p id="law"></p><p id="why"></p><p id="fail"></p><p id="credit" class="dim"></p><h3 id="how"></h3><ol id="line"></ol><p class="dim">下線はそのトリックを取った札。</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-rules" hidden>
+  <nav class="wrap bar"><a class="tbtn" href="#">問題一覧</a><h1>遊び方</h1></nav>
+  <div class="wrap text">
+    <h2>あなたは①と③</h2>
+    <p>4人の手札が全部見えています。あなたは①と③の両方を動かします。②と④は相手で、いつも一番手ごわい札を出してきます。</p>
+    <h2>なるべく多く取る</h2>
+    <p>①と③が取ったトリックの合計を、なるべく多くしてください。いくつ取れるかは書いてありません。足りないときは「まだまだ取れるよ」と出ます。何度でもやり直せます。</p>
+    <h2 class="part">トリックテイキングの説明</h2>
+    <h3>4人が1枚ずつ出す</h3>
+    <p>最初は①が好きな札を出します。あとは時計回りに②、③、④と1枚ずつ出します。この4枚の組を「トリック」といい、勝った人が1トリックを取ります。手番も勝った人に移り、次の1枚目を出します。</p>
+    <h3>同じマークがあれば、必ず出す</h3>
+    <p>1枚目と同じマークの札を持っていたら、それを出さなければいけません。持っていなければ、どの札を出してもかまいません。</p>
+    <h3>一番強い札が勝つ</h3>
+    <p>1枚目と同じマークの中で、一番強い札が勝ちます。強い順に A K Q J 10 9 … 2 です。他のマークの札は、強くても勝てません。</p>
+    <div class="ex" id="ex1"></div>
+    <h3>切り札は、他のマークより強い</h3>
+    <p>「切り札：♠」とある問題では、♠が他のどのマークにも勝ちます。切り札が2枚以上出たら、強いほうの切り札が勝ちます。「切り札なし」の問題もあります。</p>
+    <div class="ex" id="ex2"></div>
+    <div class="row"><a class="tbtn main" id="start">問題へ</a></div>
+  </div>
+</div>
+
+<div id="page-about" hidden>
+  <nav class="wrap bar"><a class="tbtn" href="#">問題一覧</a><h1>参考文献</h1></nav>
+  <div class="wrap text">
+    <p>問題は、トリックテイキングのテクニックの考え方をもとに、なるべく少ない枚数で構成できるようにプログラミングでゼロから作りました。その後実際にプレイして面白かったものを選びました。本に載っている問題を作りかえたものではありません。テクニックを知るために、次の本を参考にしました。</p>
+    <ul class="books" lang="en">
+      <li>Coffin, G. (1981). <i>Endplays in bridge: Eliminations, squeezes &amp; coups</i>. Dover Publications.</li>
+      <li>Kelsey, H. W. (1966). <i>Killing defence at bridge</i>. Faber and Faber.</li>
+      <li>Kelsey, H. W. (1972). <i>More killing defence at bridge</i>. Faber and Faber.</li>
+      <li>Levé, G. (2007). <i>The encyclopedia of card play techniques at bridge</i>. Master Point Press.</li>
+      <li>Ottlik, G., &amp; Kelsey, H. W. (1979). <i>Adventures in card play</i>. Victor Gollancz.</li>
+      <li>Rodwell, E. (with Horton, M.). (2011). <i>The Rodwell files: Secrets of a bridge champion</i>. Master Point Press.</li>
+    </ul>
+    <p>特定の人の着想がもとになっている問題は、解説の中にその名前を書いています。</p>
+  </div>
+</div>
+
+<noscript><p class="wrap">このゲームで遊ぶには、JavaScriptを有効にしてください。</p></noscript>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>© 2027ミケロンゲームズ</div>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="problems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
